@@ -1,0 +1,40 @@
+[package]
+name = "kliqo-downloader"
+version = "0.1.0"
+description = "Kliqo Downloader — download e conversão de mídias, 100% local."
+authors = ["Kliqo"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+# O sufixo _lib evita conflito de nomes com o binário no Windows.
+name = "kliqo_downloader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[dependencies]
+reqwest = "0.13"
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tempfile = "3.27.0"
+thiserror = "2"
+tokio = { version = "1.53.3", features = ["fs", "io-util"] }
+url = "2.5.9"
+zip = { version = "4.2.0", default-features = false, features = ["deflate"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+tokio = { version = "1.53.3", features = ["rt"] }

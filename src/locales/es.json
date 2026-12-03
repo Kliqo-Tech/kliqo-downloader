@@ -1,0 +1,194 @@
+{
+  "app": {
+    "name": "Kliqo Downloader",
+    "slogan": "Tu contenido. A tu manera."
+  },
+  "nav": {
+    "management": "Gestión",
+    "system": "Sistema",
+    "dashboard": "Resumen",
+    "downloads": "Descargas",
+    "playlists": "Listas",
+    "history": "Historial",
+    "converter": "Conversor",
+    "settings": "Ajustes",
+    "about": "Acerca de",
+    "toggleSidebar": "Contraer o expandir la barra lateral"
+  },
+  "engines": {
+    "operational": "Motores listos",
+    "missing": "Faltan motores",
+    "checking": "Verificando motores…",
+    "unavailable": "No disponible fuera de la app",
+    "notFound": "No encontrado",
+    "requiredMissing": "Faltan motores para habilitar las descargas: {list}.",
+    "source": {
+      "managed": "Gestionado",
+      "bundled": "Integrado",
+      "system": "Sistema"
+    },
+    "install": "Instalar",
+    "installMissing": "Instalar motores faltantes",
+    "stage": {
+      "downloading": "Descargando… {pct}",
+      "verifying": "Verificando integridad…",
+      "extracting": "Instalando…"
+    },
+    "installed": "{engine} instalado",
+    "installFailed": "No se pudo instalar {engine}",
+    "installNote": "Los motores se descargan de sus fuentes publicadas y se verifican con SHA-256 antes de instalarse."
+  },
+  "dashboard": {
+    "title": "Resumen",
+    "subtitle": "Descarga y gestiona tus medios.",
+    "completed": "Completadas",
+    "inProgress": "En curso",
+    "failed": "Con error",
+    "downloaded": "Descargado",
+    "recent": "Descargas recientes",
+    "viewAll": "Ver todas",
+    "noRecent": "Aún no hay descargas",
+    "noRecentHint": "Pega un enlace arriba para empezar. Tus descargas aparecerán aquí."
+  },
+  "newDownload": {
+    "title": "Nueva descarga",
+    "placeholder": "Pega el enlace del video o la lista",
+    "format": "Formato",
+    "quality": "Calidad",
+    "start": "Iniciar descarga",
+    "playlistDetected": "Lista detectada. Pega el enlace de un solo video.",
+    "videoDetected": "Video de {host}",
+    "formats": {
+      "mp4": "MP4 — Video",
+      "mp3": "MP3 — Audio"
+    },
+    "notReady": "Descarga no disponible: los motores de procesamiento no están instalados.",
+    "inspect": "Consultar contenido",
+    "inspecting": "Consultando contenido…",
+    "duration": "Duración: {time}",
+    "previewUnavailable": "No se pudieron consultar los datos del contenido.",
+    "chooseDestination": "Elegir carpeta de descarga",
+    "saved": "Guardado: {name}",
+    "errors": {"download_failed": "No se pudo descargar el archivo. Comprueba el enlace e inténtalo de nuevo.", "download_limit": "Se alcanzó el límite de descargas simultáneas. Espera a que termine una descarga.", "download_destination": "La carpeta de destino no está disponible. Elige otra carpeta en los ajustes.", "download_engines": "Comprueba la instalación de los motores e inténtalo de nuevo.", "download_playlist": "Usa el enlace de un solo video."}
+  },
+  "quality": {
+    "best": "Automática (mejor disponible)",
+    "2160": "2160p 4K Ultra HD",
+    "1440": "1440p Quad HD",
+    "1080": "1080p Full HD",
+    "720": "720p HD",
+    "480": "480p SD",
+    "360": "360p",
+    "240": "240p",
+    "vbr": "Variable automática",
+    "kbps": "{n} kbps"
+  },
+  "status": {
+    "queued": "En espera",
+    "fetching_metadata": "Consultando información",
+    "downloading": "Descargando",
+    "processing": "Procesando archivo",
+    "converting": "Convirtiendo",
+    "completed": "Completada",
+    "paused": "En pausa",
+    "cancelled": "Cancelada",
+    "failed": "Error"
+  },
+  "downloads": {
+    "title": "Descargas",
+    "subtitle": "Consulta y abre tus descargas recientes.",
+    "empty": "No hay descargas",
+    "emptyHint": "Las descargas iniciadas en Resumen aparecen aquí.",
+    "search": "Buscar descargas",
+    "noResults": "Sin resultados",
+    "noResultsHint": "Prueba con otro nombre o formato.",
+    "deleteFile": "Eliminar archivo",
+    "deleteConfirmation": "El archivo de abajo se eliminará permanentemente. El registro de la descarga se conservará en el historial.\n\n{path}",
+    "cancelDelete": "Cancelar",
+    "fileDeleted": "Archivo eliminado.",
+    "deleteError": "No se pudo eliminar el archivo.",
+    "openFile": "Abrir archivo",
+    "revealFile": "Mostrar en la carpeta",
+    "fileMissing": "El archivo se movió o se eliminó.",
+    "openError": "No se pudo abrir el archivo."
+  },
+  "playlists": {
+    "title": "Listas",
+    "subtitle": "Descarga listas completas o elige solo los videos que quieras.",
+    "empty": "Ninguna lista consultada",
+    "emptyHint": "Pega el enlace de una lista en Resumen para ver sus videos."
+  },
+  "history": {
+    "title": "Historial",
+    "subtitle": "Descargas recientes registradas en este dispositivo.",
+    "search": "Buscar por nombre de archivo",
+    "empty": "Historial vacío",
+    "emptyHint": "Las descargas completadas, canceladas o con error quedarán registradas aquí."
+  },
+  "converter": {
+    "title": "Conversor",
+    "subtitle": "Convierte, comprime y recorta archivos locales con FFmpeg.",
+    "soon": "Disponible en una próxima versión",
+    "soonHint": "El conversor de archivos locales forma parte de la versión 2.0."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Personaliza Kliqo a tu manera.",
+    "saved": "Ajuste guardado",
+    "general": "General",
+    "generalHint": "Idioma y apariencia.",
+    "theme": "Apariencia",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "language": "Idioma",
+    "languages": {
+      "auto": "Automático (sistema)",
+      "pt-BR": "Português (Brasil)",
+      "en": "English",
+      "es": "Español"
+    },
+    "downloads": "Descargas",
+    "downloadsHint": "Destino y formatos predeterminados.",
+    "downloadDestination": "Ubicación de las descargas",
+    "destinations": {"default": "Usar carpeta predeterminada", "ask": "Preguntar en cada descarga"},
+    "downloadDir": "Carpeta predeterminada",
+    "choose": "Elegir…",
+    "defaultFormat": "Formato predeterminado",
+    "defaultVideoQuality": "Resolución predeterminada",
+    "defaultAudioQuality": "Calidad de audio predeterminada",
+    "performance": "Rendimiento",
+    "performanceHint": "Uso de red y recursos.",
+    "maxConcurrent": "Descargas simultáneas",
+    "maxConcurrentHint": "Entre 1 y 5. El valor predeterminado es 2.",
+    "notifications": "Notificaciones",
+    "notificationsHint": "Avisos del sistema.",
+    "notifyOnComplete": "Avisar cuando una descarga termine",
+    "notifyOnFailure": "Avisar cuando una descarga falle",
+    "clipboardWatch": "Detectar enlaces copiados al portapapeles",
+    "clipboardWatchHint": "Desactivado por defecto. Kliqo solo lee el portapapeles con tu permiso.",
+    "privacy": "Privacidad",
+    "privacyHint": "Sin telemetría. Todo queda en tu computadora.",
+    "keepHistory": "Mantener historial de descargas",
+    "unavailable": "Los ajustes solo se pueden guardar en la app."
+  },
+  "about": {
+    "title": "Acerca de",
+    "version": "Versión {version}",
+    "description": "Descarga y conversión de medios con procesamiento totalmente local. Sin servidor, sin registro, sin telemetría.",
+    "engines": "Motores de procesamiento",
+    "recheck": "Verificar de nuevo",
+    "system": "Sistema",
+    "dataDir": "Datos de la app",
+    "legal": "Usa Kliqo solo con contenido cuya descarga esté autorizada. Kliqo no elude DRM ni controles de acceso.",
+    "licenses": "Componentes de terceros: yt-dlp (Unlicense), FFmpeg (LGPL/GPL), Deno (MIT), Tauri (MIT/Apache-2.0)."
+  },
+  "common": {
+    "error": "Algo salió mal",
+    "retry": "Reintentar",
+    "openFolder": "Abrir carpeta",
+    "browserPreview": "Vista previa en el navegador: los datos reales solo aparecen en la app."
+  }
+}

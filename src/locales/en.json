@@ -1,0 +1,194 @@
+{
+  "app": {
+    "name": "Kliqo Downloader",
+    "slogan": "Your media. Your way."
+  },
+  "nav": {
+    "management": "Management",
+    "system": "System",
+    "dashboard": "Overview",
+    "downloads": "Downloads",
+    "playlists": "Playlists",
+    "history": "History",
+    "converter": "Converter",
+    "settings": "Settings",
+    "about": "About",
+    "toggleSidebar": "Collapse or expand the sidebar"
+  },
+  "engines": {
+    "operational": "Engines ready",
+    "missing": "Engines missing",
+    "checking": "Checking engines…",
+    "unavailable": "Unavailable outside the app",
+    "notFound": "Not found",
+    "requiredMissing": "Engines needed to enable downloads are missing: {list}.",
+    "source": {
+      "managed": "Managed",
+      "bundled": "Bundled",
+      "system": "System"
+    },
+    "install": "Install",
+    "installMissing": "Install missing engines",
+    "stage": {
+      "downloading": "Downloading… {pct}",
+      "verifying": "Verifying integrity…",
+      "extracting": "Installing…"
+    },
+    "installed": "{engine} installed",
+    "installFailed": "Couldn't install {engine}",
+    "installNote": "Engines are downloaded from their published sources and verified with SHA-256 before installation."
+  },
+  "dashboard": {
+    "title": "Overview",
+    "subtitle": "Download and manage your media.",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "failed": "Failed",
+    "downloaded": "Downloaded",
+    "recent": "Recent downloads",
+    "viewAll": "View all",
+    "noRecent": "No downloads yet",
+    "noRecentHint": "Paste a link above to get started. Your downloads will show up here."
+  },
+  "newDownload": {
+    "title": "New download",
+    "placeholder": "Paste a video or playlist link",
+    "format": "Format",
+    "quality": "Quality",
+    "start": "Start download",
+    "playlistDetected": "Playlist detected. Paste a link to a single video.",
+    "videoDetected": "Video from {host}",
+    "formats": {
+      "mp4": "MP4 — Video",
+      "mp3": "MP3 — Audio"
+    },
+    "notReady": "Download unavailable: processing engines are not installed.",
+    "inspect": "Check media details",
+    "inspecting": "Checking media…",
+    "duration": "Duration: {time}",
+    "previewUnavailable": "The media details could not be retrieved.",
+    "chooseDestination": "Choose download folder",
+    "saved": "Saved: {name}",
+    "errors": {"download_failed": "The file could not be downloaded. Check the link and try again.", "download_limit": "The concurrent download limit was reached. Wait for a download to finish.", "download_destination": "The destination folder is unavailable. Choose another folder in settings.", "download_engines": "Check the engine installation and try again.", "download_playlist": "Use a link to a single video."}
+  },
+  "quality": {
+    "best": "Automatic (best available)",
+    "2160": "2160p 4K Ultra HD",
+    "1440": "1440p Quad HD",
+    "1080": "1080p Full HD",
+    "720": "720p HD",
+    "480": "480p SD",
+    "360": "360p",
+    "240": "240p",
+    "vbr": "Automatic variable",
+    "kbps": "{n} kbps"
+  },
+  "status": {
+    "queued": "Waiting",
+    "fetching_metadata": "Fetching info",
+    "downloading": "Downloading",
+    "processing": "Processing file",
+    "converting": "Converting",
+    "completed": "Completed",
+    "paused": "Paused",
+    "cancelled": "Cancelled",
+    "failed": "Failed"
+  },
+  "downloads": {
+    "title": "Downloads",
+    "subtitle": "Track and open your recent downloads.",
+    "empty": "No downloads",
+    "emptyHint": "Downloads started from Overview appear here.",
+    "search": "Search downloads",
+    "noResults": "No results",
+    "noResultsHint": "Try another name or format.",
+    "deleteFile": "Delete file",
+    "deleteConfirmation": "The file below will be permanently deleted. The download record will remain in history.\n\n{path}",
+    "cancelDelete": "Cancel",
+    "fileDeleted": "File deleted.",
+    "deleteError": "The file could not be deleted.",
+    "openFile": "Open file",
+    "revealFile": "Show in folder",
+    "fileMissing": "The file was moved or removed.",
+    "openError": "The file could not be opened."
+  },
+  "playlists": {
+    "title": "Playlists",
+    "subtitle": "Download whole playlists or pick just the videos you want.",
+    "empty": "No playlists yet",
+    "emptyHint": "Paste a playlist link in Overview to list its videos."
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "Recent downloads recorded on this device.",
+    "search": "Search by file name",
+    "empty": "History is empty",
+    "emptyHint": "Completed, cancelled and failed downloads will be recorded here."
+  },
+  "converter": {
+    "title": "Converter",
+    "subtitle": "Convert, compress and trim local files with FFmpeg.",
+    "soon": "Coming in a future version",
+    "soonHint": "The local file converter is on the 2.0 roadmap."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Make Kliqo your own.",
+    "saved": "Setting saved",
+    "general": "General",
+    "generalHint": "Language and appearance.",
+    "theme": "Appearance",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": "Language",
+    "languages": {
+      "auto": "Automatic (system)",
+      "pt-BR": "Português (Brasil)",
+      "en": "English",
+      "es": "Español"
+    },
+    "downloads": "Downloads",
+    "downloadsHint": "Destination and default formats.",
+    "downloadDestination": "Download location",
+    "destinations": {"default": "Use default folder", "ask": "Ask for each download"},
+    "downloadDir": "Default folder",
+    "choose": "Choose…",
+    "defaultFormat": "Default format",
+    "defaultVideoQuality": "Default resolution",
+    "defaultAudioQuality": "Default audio quality",
+    "performance": "Performance",
+    "performanceHint": "Network and resource usage.",
+    "maxConcurrent": "Simultaneous downloads",
+    "maxConcurrentHint": "Between 1 and 5. Default is 2.",
+    "notifications": "Notifications",
+    "notificationsHint": "System alerts.",
+    "notifyOnComplete": "Notify when a download completes",
+    "notifyOnFailure": "Notify when a download fails",
+    "clipboardWatch": "Detect links copied to the clipboard",
+    "clipboardWatchHint": "Off by default. Kliqo only reads the clipboard with your permission.",
+    "privacy": "Privacy",
+    "privacyHint": "No telemetry. Everything stays on your computer.",
+    "keepHistory": "Keep download history",
+    "unavailable": "Settings can only be saved in the app."
+  },
+  "about": {
+    "title": "About",
+    "version": "Version {version}",
+    "description": "Media download and conversion, processed entirely on your computer. No server, no sign-up, no telemetry.",
+    "engines": "Processing engines",
+    "recheck": "Check again",
+    "system": "System",
+    "dataDir": "App data",
+    "legal": "Only use Kliqo for content you are allowed to download. Kliqo does not bypass DRM or access controls.",
+    "licenses": "Third-party components: yt-dlp (Unlicense), FFmpeg (LGPL/GPL), Deno (MIT), Tauri (MIT/Apache-2.0)."
+  },
+  "common": {
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "openFolder": "Open folder",
+    "browserPreview": "Browser preview: real data only appears in the app."
+  }
+}
