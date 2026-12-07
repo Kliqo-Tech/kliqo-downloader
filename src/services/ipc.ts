@@ -1,5 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import type { AppErrorPayload, AppInfo, AppSettings, DashboardStats, DownloadSummary, EngineId, EngineStatus, MediaMetadata, ValidatedUrl } from "@/types";
+import type { AppErrorPayload, AppInfo, AppSettings, DashboardStats, DownloadSummary, EngineId, EngineStatus, MediaMetadata, Playlist, ValidatedUrl } from "@/types";
 
 /** Erro tipado vindo do backend Rust. */
 export class IpcError extends Error {
@@ -26,6 +26,9 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> 
 
 /** Ponto único de acesso aos comandos do backend. */
 export const api = {
+  readClipboardLink: () => call<string | null>("read_clipboard_link"),
+  notifyDownload: (success: boolean, title: string, message: string) =>
+    call<void>("notify_download", { success, title, message }),
   getAppInfo: () => call<AppInfo>("get_app_info"),
   getEngineStatus: () => call<EngineStatus[]>("get_engine_status"),
   getDashboardStats: () => call<DashboardStats>("get_dashboard_stats"),
@@ -33,7 +36,12 @@ export const api = {
   installEngine: (engine: EngineId) => call<EngineStatus[]>("install_engine", { engine }),
   validateUrl: (input: string) => call<ValidatedUrl>("validate_url", { input }),
   getMediaMetadata: (input: string) => call<MediaMetadata>("get_media_metadata", { input }),
-  listDownloads: () => call<DownloadSummary[]>("list_downloads"),
+  inspectPlaylist: (input: string) => call<Playlist>("inspect_playlist", { input }),
+  enqueuePlaylist: (playlist: {
+    title: string; items: Playlist["items"]; format: "mp4" | "mp3"; quality: string; destination?: string;
+  }) => call<number>("enqueue_playlist", { playlist }),
+  cancelDownload: (id: string) => call<void>("cancel_download", { id }),
+  listDownloads: (history = false) => call<DownloadSummary[]>("list_downloads", { history }),
   deleteDownloadFile: (id: string) => call<void>("delete_download_file", { id }),
   openDownload: (id: string, reveal: boolean) => call<void>("open_download", { id, reveal }),
   startDownload: (request: { url: string; format: "mp4" | "mp3"; quality: string; destination?: string }) =>
@@ -45,6 +53,7 @@ export const api = {
 
 export const EVENTS = {
   downloadProgress: "download-progress",
+  downloadResult: "download-result",
   downloadsChanged: "downloads-changed",
   engineInstallProgress: "engine-install-progress",
 } as const;

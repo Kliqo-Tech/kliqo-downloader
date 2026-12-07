@@ -1,40 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
-import { toast } from "vue-sonner";
 import { Download, Search } from "lucide-vue-next";
 import DownloadListItem from "@/components/downloads/DownloadListItem.vue";
 import PageHeader from "@/components/layout/PageHeader.vue";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
-import { api, inTauri } from "@/services/ipc";
-import { useAppStore } from "@/stores/app";
-import type { DownloadSummary } from "@/types";
+import { useDownloadList } from "@/composables/useDownloadList";
 
 const { t } = useI18n();
-const app = useAppStore();
-const search = ref("");
-const downloads = ref<DownloadSummary[] | null>(inTauri ? null : []);
-
-const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const query = computed(() => normalize(search.value.trim()));
-const items = computed(() => downloads.value?.filter((item) => {
-  const filename = item.outputPath?.split(/[/\\]/).at(-1);
-  return normalize(filename ?? `${item.title}.${item.format}`).includes(query.value)
-    || normalize(item.title).includes(query.value);
-}));
-
-watch(() => app.downloadsRevision, async (_, __, onCleanup) => {
-  if (!inTauri) return;
-  let valid = true;
-  onCleanup(() => { valid = false; });
-  try {
-    const result = await api.listDownloads();
-    if (valid) downloads.value = result;
-  } catch {
-    if (valid) toast.error(t("common.error"));
-  }
-}, { immediate: true });
+const { app, search, query, items } = useDownloadList();
 </script>
 
 <template>

@@ -23,11 +23,14 @@ pub enum AppError {
     #[error("media metadata unavailable")]
     MetadataUnavailable,
 
+    #[error("download already exists")]
+    DuplicateDownload,
+
+    #[error("download cancelled")]
+    DownloadCancelled,
+
     #[error("download failed")]
     DownloadFailed,
-
-    #[error("download limit reached")]
-    DownloadLimit,
 
     #[error("download destination unavailable")]
     DownloadDestination,
@@ -52,8 +55,9 @@ impl AppError {
             AppError::Network(_) => "network",
             AppError::NotFound(_) => "not_found",
             AppError::MetadataUnavailable => "metadata_unavailable",
+            AppError::DuplicateDownload => "download_duplicate",
+            AppError::DownloadCancelled => "download_cancelled",
             AppError::DownloadFailed => "download_failed",
-            AppError::DownloadLimit => "download_limit",
             AppError::DownloadDestination => "download_destination",
             AppError::DownloadEngines => "download_engines",
             AppError::DownloadPlaylist => "download_playlist",

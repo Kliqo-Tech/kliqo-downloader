@@ -51,6 +51,7 @@
     "noRecentHint": "Pega un enlace arriba para empezar. Tus descargas aparecerán aquí."
   },
   "newDownload": {
+    "queued": "Descarga agregada a la cola.",
     "title": "Nueva descarga",
     "placeholder": "Pega el enlace del video o la lista",
     "format": "Formato",
@@ -69,7 +70,7 @@
     "previewUnavailable": "No se pudieron consultar los datos del contenido.",
     "chooseDestination": "Elegir carpeta de descarga",
     "saved": "Guardado: {name}",
-    "errors": {"download_failed": "No se pudo descargar el archivo. Comprueba el enlace e inténtalo de nuevo.", "download_limit": "Se alcanzó el límite de descargas simultáneas. Espera a que termine una descarga.", "download_destination": "La carpeta de destino no está disponible. Elige otra carpeta en los ajustes.", "download_engines": "Comprueba la instalación de los motores e inténtalo de nuevo.", "download_playlist": "Usa el enlace de un solo video."}
+    "errors": {"download_duplicate": "El contenido ya está guardado o en cola con este formato y calidad.", "download_failed": "No se pudo descargar el archivo. Comprueba el enlace e inténtalo de nuevo.", "download_limit": "Se alcanzó el límite de descargas simultáneas. Espera a que termine una descarga.", "download_destination": "La carpeta de destino no está disponible. Elige otra carpeta en los ajustes.", "download_engines": "Comprueba la instalación de los motores e inténtalo de nuevo.", "download_playlist": "Usa el enlace de un solo video."}
   },
   "quality": {
     "best": "Automática (mejor disponible)",
@@ -95,6 +96,8 @@
     "failed": "Error"
   },
   "downloads": {
+    "cancelDownload": "Cancelar descarga",
+    "cancelError": "No se pudo cancelar la descarga.",
     "title": "Descargas",
     "subtitle": "Consulta y abre tus descargas recientes.",
     "empty": "No hay descargas",
@@ -113,12 +116,22 @@
     "openError": "No se pudo abrir el archivo."
   },
   "playlists": {
+    "url": "Enlace de la lista",
+    "lookup": "Consultar lista",
+    "lookupError": "No se pudo consultar una lista con videos disponibles.",
+    "limited": "Se muestran hasta 200 elementos.",
+    "selectAll": "Seleccionar todo",
+    "clearSelection": "Limpiar selección",
+    "enqueue": "Descargar selección ({count})",
+    "added": "{count} video(s) agregado(s) a la cola.",
     "title": "Listas",
     "subtitle": "Descarga listas completas o elige solo los videos que quieras.",
     "empty": "Ninguna lista consultada",
     "emptyHint": "Pega el enlace de una lista en Resumen para ver sus videos."
   },
   "history": {
+    "allStatuses": "Todos los estados",
+    "filterStatus": "Filtrar por estado",
     "title": "Historial",
     "subtitle": "Descargas recientes registradas en este dispositivo.",
     "search": "Buscar por nombre de archivo",

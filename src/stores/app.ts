@@ -1,7 +1,9 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
+import { toast } from "vue-sonner";
+import { i18n } from "@/locales";
 import { api, EVENTS, inTauri } from "@/services/ipc";
-import type { ActiveDownloadProgress, AppInfo, DashboardStats, DownloadProgressEvent, DownloadSummary, EngineId, EngineInstallProgress, EngineStatus } from "@/types";
+import type { ActiveDownloadProgress, AppInfo, DashboardStats, DownloadProgressEvent, DownloadResult, DownloadSummary, EngineId, EngineInstallProgress, EngineStatus } from "@/types";
 
 /** Obrigatórios para baixar. O Deno é exigido pelo yt-dlp para o YouTube. */
 const REQUIRED_ENGINES: EngineId[] = ["yt-dlp", "ffmpeg", "ffprobe", "deno"];
@@ -37,6 +39,16 @@ export const useAppStore = defineStore("app", () => {
           } else {
             downloadProgress.value[payload.id] = payload;
           }
+        }),
+        listen<DownloadResult>(EVENTS.downloadResult, ({ payload }) => {
+          const { t } = i18n.global;
+          if (payload.error === "download_cancelled") return;
+          const message = payload.name
+            ? t("newDownload.saved", { name: payload.name })
+            : t(`newDownload.errors.${payload.error}`, t("newDownload.errors.download_failed"));
+          if (payload.name) toast.success(message);
+          else toast.error(message);
+          void api.notifyDownload(!!payload.name, "Kliqo Downloader", message).catch(() => {});
         }),
         listen(EVENTS.downloadsChanged, () => {
           downloadsRevision.value++;

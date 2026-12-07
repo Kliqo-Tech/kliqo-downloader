@@ -3,34 +3,106 @@ use rusqlite::{params, Connection, OptionalExtension, Row};
 use crate::errors::{AppError, AppResult};
 use crate::models::{DashboardStats, DownloadSummary};
 
+pub struct QueuedDownload {
+    pub id: String,
+    pub url: String,
+    pub format: String,
+    pub quality: String,
+    pub destination: String,
+    pub keep_history: bool,
+}
+
 pub fn recover_interrupted(conn: &Connection) -> AppResult<()> {
     conn.execute(
-        "UPDATE downloads SET status = 'failed' WHERE status = 'downloading'",
+        "UPDATE downloads SET status = CASE WHEN destination IS NULL THEN 'failed' ELSE 'queued' END
+         WHERE status IN ('downloading', 'processing', 'fetching_metadata', 'converting')",
         [],
     )?;
     Ok(())
 }
 
-pub fn begin(
-    conn: &mut Connection,
-    url: &str,
-    host: &str,
-    format: &str,
-    quality: &str,
-    limit: u8,
-) -> AppResult<String> {
-    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
-    if stats(&tx)?.in_progress >= i64::from(limit) {
-        return Err(AppError::DownloadLimit);
-    }
-    let id = tx.query_row(
-        "INSERT INTO downloads (id, source_url, title, format, quality, status)
-         VALUES (lower(hex(randomblob(16))), ?1, ?2, ?3, ?4, 'downloading') RETURNING id",
-        params![url, host, format, quality],
-        |row| row.get(0),
+pub struct NewDownload<'a> {
+    pub url: &'a str,
+    pub title: &'a str,
+    pub format: &'a str,
+    pub quality: &'a str,
+    pub destination: &'a str,
+    pub keep_history: bool,
+}
+
+pub fn enqueue(conn: &Connection, download: NewDownload<'_>) -> AppResult<String> {
+    let mut stmt = conn.prepare(
+        "SELECT output_path FROM downloads
+         WHERE source_url = ?1 AND format = ?2 AND quality = ?3
+         AND status IN ('queued', 'downloading', 'completed') AND (status != 'completed' OR output_path IS NOT NULL)",
     )?;
+    let candidates = stmt.query_map(
+        params![download.url, download.format, download.quality],
+        |row| row.get::<_, Option<String>>(0),
+    )?;
+    for candidate in candidates {
+        let exists = match candidate? {
+            Some(path) => std::path::Path::new(&path).is_file(),
+            None => true,
+        };
+        if exists {
+            return Err(AppError::DuplicateDownload);
+        }
+    }
+    Ok(conn.query_row(
+        "INSERT INTO downloads (id, source_url, title, format, quality, status, destination, keep_history)
+         VALUES (lower(hex(randomblob(16))), ?1, ?2, ?3, ?4, 'queued', ?5, ?6) RETURNING id",
+        params![download.url, download.title, download.format, download.quality, download.destination, download.keep_history],
+        |row| row.get(0),
+    )?)
+}
+
+pub fn claim(conn: &mut Connection, limit: u8) -> AppResult<Option<QueuedDownload>> {
+    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    let active: i64 = tx.query_row(
+        "SELECT COUNT(*) FROM downloads WHERE status IN ('downloading','processing','converting','fetching_metadata')",
+        [], |row| row.get(0),
+    )?;
+    if active >= i64::from(limit) {
+        return Ok(None);
+    }
+    let download = tx
+        .query_row(
+            "UPDATE downloads SET status = 'downloading' WHERE id = (
+            SELECT id FROM downloads WHERE status = 'queued' AND destination IS NOT NULL
+            ORDER BY priority DESC, created_at, rowid LIMIT 1
+         ) RETURNING id, source_url, format, quality, destination, keep_history",
+            [],
+            |row| {
+                Ok(QueuedDownload {
+                    id: row.get(0)?,
+                    url: row.get(1)?,
+                    format: row.get(2)?,
+                    quality: row.get(3)?,
+                    destination: row.get(4)?,
+                    keep_history: row.get(5)?,
+                })
+            },
+        )
+        .optional()?;
     tx.commit()?;
-    Ok(id)
+    Ok(download)
+}
+
+pub fn cancel_pending(conn: &Connection, id: &str) -> AppResult<Option<String>> {
+    let job = conn
+        .query_row(
+            "UPDATE downloads SET status = 'cancelled'
+         WHERE id = ?1 AND status = 'queued' AND destination IS NOT NULL
+         RETURNING destination, keep_history",
+            [id],
+            |row| Ok((row.get::<_, String>(0)?, row.get::<_, bool>(1)?)),
+        )
+        .optional()?;
+    if let Some((_, false)) = &job {
+        conn.execute("DELETE FROM downloads WHERE id = ?1", [id])?;
+    }
+    Ok(job.map(|(destination, _)| destination))
 }
 
 pub fn complete(
@@ -53,13 +125,20 @@ pub fn complete(
     Ok(())
 }
 
-pub fn fail(conn: &Connection, id: &str, keep: bool) -> AppResult<()> {
-    let sql = if keep {
-        "UPDATE downloads SET status = 'failed' WHERE id = ?1"
+pub fn fail(conn: &Connection, id: &str, keep: bool, cancelled: bool) -> AppResult<()> {
+    if keep {
+        conn.execute(
+            "UPDATE downloads SET status = ?2 WHERE id = ?1",
+            params![id, if cancelled { "cancelled" } else { "failed" }],
+        )?;
     } else {
-        "DELETE FROM downloads WHERE id = ?1"
-    };
-    conn.execute(sql, [id])?;
+        conn.execute("DELETE FROM downloads WHERE id = ?1", [id])?;
+    }
+    Ok(())
+}
+
+pub fn requeue(conn: &Connection, id: &str) -> AppResult<()> {
+    conn.execute("UPDATE downloads SET status = 'queued' WHERE id = ?1", [id])?;
     Ok(())
 }
 
@@ -98,14 +177,16 @@ pub fn recent(conn: &Connection, limit: u32) -> AppResult<Vec<DownloadSummary>> 
     Ok(rows.collect::<Result<_, _>>()?)
 }
 
-pub fn available(conn: &Connection) -> AppResult<Vec<DownloadSummary>> {
+pub fn library(conn: &Connection, history: bool) -> AppResult<Vec<DownloadSummary>> {
     let mut stmt = conn.prepare(
         "SELECT id, title, format, quality, status, output_path, file_size, created_at, completed_at
-         FROM downloads WHERE status NOT IN ('failed', 'cancelled')
-         AND (status != 'completed' OR output_path IS NOT NULL)
+         FROM downloads WHERE
+           (?1 AND status IN ('completed','failed','cancelled'))
+           OR (NOT ?1 AND status NOT IN ('failed','cancelled')
+               AND (status != 'completed' OR output_path IS NOT NULL))
          ORDER BY created_at DESC, rowid DESC",
     )?;
-    let rows = stmt.query_map([], summary)?;
+    let rows = stmt.query_map([history], summary)?;
     Ok(rows.collect::<Result<_, _>>()?)
 }
 
@@ -143,6 +224,43 @@ mod tests {
             params![id, status, size],
         )
         .unwrap();
+    }
+
+    #[test]
+    fn queue_claims_in_order_and_recovers_interrupted_jobs() {
+        let db = Database::in_memory().unwrap();
+        let mut conn = db.conn().unwrap();
+        let insert_job = |conn: &Connection, url| {
+            enqueue(
+                conn,
+                NewDownload {
+                    url,
+                    title: "video",
+                    format: "mp4",
+                    quality: "1080",
+                    destination: "/media",
+                    keep_history: true,
+                },
+            )
+        };
+        let first = insert_job(&conn, "https://example.com/1").unwrap();
+        let second = insert_job(&conn, "https://example.com/2").unwrap();
+        assert!(matches!(
+            insert_job(&conn, "https://example.com/1"),
+            Err(AppError::DuplicateDownload)
+        ));
+        assert_eq!(claim(&mut conn, 1).unwrap().unwrap().id, first);
+        assert!(claim(&mut conn, 1).unwrap().is_none());
+        recover_interrupted(&conn).unwrap();
+        assert_eq!(claim(&mut conn, 2).unwrap().unwrap().id, first);
+        assert_eq!(claim(&mut conn, 2).unwrap().unwrap().id, second);
+        assert!(cancel_pending(&conn, &second).unwrap().is_none());
+        requeue(&conn, &second).unwrap();
+        assert_eq!(
+            cancel_pending(&conn, &second).unwrap().as_deref(),
+            Some("/media")
+        );
+        assert!(claim(&mut conn, 2).unwrap().is_none());
     }
 
     #[test]

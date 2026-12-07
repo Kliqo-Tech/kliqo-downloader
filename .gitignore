@@ -7,6 +7,6 @@ dist/
 .idea/
 src-tauri/target/
 src-tauri/gen/schemas/
-# Binários dos motores são baixados por scripts/setup-binaries.ts
+# Binários dos motores são baixados por setup-binaries
 src-tauri/binaries/*
 !src-tauri/binaries/.gitkeep

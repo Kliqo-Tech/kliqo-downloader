@@ -8,6 +8,7 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
+    "engines:prepare": "cargo run --manifest-path src-tauri/Cargo.toml --features sidecar-prep --bin setup-binaries --",
     "tauri": "tauri"
   },
   "dependencies": {

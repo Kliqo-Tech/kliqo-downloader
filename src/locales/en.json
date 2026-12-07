@@ -51,6 +51,7 @@
     "noRecentHint": "Paste a link above to get started. Your downloads will show up here."
   },
   "newDownload": {
+    "queued": "Download added to the queue.",
     "title": "New download",
     "placeholder": "Paste a video or playlist link",
     "format": "Format",
@@ -69,7 +70,7 @@
     "previewUnavailable": "The media details could not be retrieved.",
     "chooseDestination": "Choose download folder",
     "saved": "Saved: {name}",
-    "errors": {"download_failed": "The file could not be downloaded. Check the link and try again.", "download_limit": "The concurrent download limit was reached. Wait for a download to finish.", "download_destination": "The destination folder is unavailable. Choose another folder in settings.", "download_engines": "Check the engine installation and try again.", "download_playlist": "Use a link to a single video."}
+    "errors": {"download_duplicate": "This media is already saved or queued for this format and quality.", "download_failed": "The file could not be downloaded. Check the link and try again.", "download_limit": "The concurrent download limit was reached. Wait for a download to finish.", "download_destination": "The destination folder is unavailable. Choose another folder in settings.", "download_engines": "Check the engine installation and try again.", "download_playlist": "Use a link to a single video."}
   },
   "quality": {
     "best": "Automatic (best available)",
@@ -95,6 +96,8 @@
     "failed": "Failed"
   },
   "downloads": {
+    "cancelDownload": "Cancel download",
+    "cancelError": "The download could not be cancelled.",
     "title": "Downloads",
     "subtitle": "Track and open your recent downloads.",
     "empty": "No downloads",
@@ -113,12 +116,22 @@
     "openError": "The file could not be opened."
   },
   "playlists": {
+    "url": "Playlist link",
+    "lookup": "Check playlist",
+    "lookupError": "Could not retrieve a playlist with available videos.",
+    "limited": "Up to 200 items are shown.",
+    "selectAll": "Select all",
+    "clearSelection": "Clear selection",
+    "enqueue": "Download selection ({count})",
+    "added": "{count} video(s) added to the queue.",
     "title": "Playlists",
     "subtitle": "Download whole playlists or pick just the videos you want.",
     "empty": "No playlists yet",
     "emptyHint": "Paste a playlist link in Overview to list its videos."
   },
   "history": {
+    "allStatuses": "All statuses",
+    "filterStatus": "Filter by status",
     "title": "History",
     "subtitle": "Recent downloads recorded on this device.",
     "search": "Search by file name",

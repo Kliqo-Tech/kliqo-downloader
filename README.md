@@ -4,9 +4,9 @@
 
 Aplicação desktop multiplataforma (Windows, macOS Intel/Apple Silicon e Linux) para download e conversão de mídias, com processamento **100% local** — sem servidor, sem cadastro, sem telemetria.
 
-Construída com **Tauri 2 + Rust** no backend e **Vue 3 + TypeScript + Tailwind + shadcn-vue** na interface. Os motores de processamento são o **yt-dlp**, o **FFmpeg/FFprobe** e o **Deno**, distribuídos junto ao aplicativo.
+Construída com **Tauri 2 + Rust** no backend e **Vue 3 + TypeScript + Tailwind + shadcn-vue** na interface. Os motores de processamento são o **yt-dlp**, o **FFmpeg/FFprobe** e o **Deno**, disponíveis pelo instalador do app ou pelo perfil de compilação com motores incluídos.
 
-## Estado atual — v0.1.0 (Sprint 01)
+## Estado atual — v0.1.0
 
 - Estrutura do projeto e arquitetura em camadas (frontend e Rust)
 - Layout principal com sidebar retrátil (⌘B / Ctrl+B), tema claro/escuro/sistema
@@ -17,7 +17,7 @@ Construída com **Tauri 2 + Rust** no backend e **Vue 3 + TypeScript + Tailwind 
 - Detecção e verificação de versão dos motores
 - Validação de URLs no backend (RNF006)
 
-Downloads individuais em MP4 e MP3 estão disponíveis na Visão geral. Em Configurações, escolha a pasta padrão ou selecione uma pasta a cada download. Filas e playlists seguem no roadmap. Veja [docs/ROADMAP.md](docs/ROADMAP.md).
+Na **Visão geral**, baixe mídias em MP4 ou MP3. Em **Playlists**, consulte um link, selecione os vídeos e adicione-os à fila. A tela **Downloads** mostra o progresso e permite cancelar tarefas. O **Histórico** tem busca e filtro por status. Em **Configurações**, escolha o destino, o limite simultâneo e se deseja ativar a detecção de links copiados. Veja [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Desenvolvimento
 

@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 ## [Não lançado]
 
 ### Adicionado
+- Fila persistente com limite de simultaneidade, cancelamento e recuperação de downloads interrompidos.
+- Consulta de playlists, seleção de vídeos e subpasta automática por playlist.
+- Filtros no Histórico, prevenção de duplicidade, logs diários, notificações nativas e detecção opt-in de links copiados.
+- Perfil opcional de build com os quatro motores incluídos e preparador de sidecars com verificação SHA-256.
 - Busca na lista de downloads e exclusão de arquivos com confirmação, preservando o registro no histórico.
 - Downloads em MP4 incorporam a imagem de capa ao arquivo quando a fonte disponibiliza uma miniatura.
 - Consulta de título e duração da mídia pelo yt-dlp antes de iniciar downloads individuais.

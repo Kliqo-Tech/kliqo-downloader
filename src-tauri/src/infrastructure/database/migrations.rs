@@ -4,11 +4,18 @@ use crate::errors::AppResult;
 
 /// Migrations embutidas no binário, aplicadas em ordem e uma única vez.
 /// Nunca altere uma migration já publicada: crie uma nova.
-const MIGRATIONS: &[(i64, &str, &str)] = &[(
-    1,
-    "initial",
-    include_str!("../../../migrations/0001_initial.sql"),
-)];
+const MIGRATIONS: &[(i64, &str, &str)] = &[
+    (
+        1,
+        "initial",
+        include_str!("../../../migrations/0001_initial.sql"),
+    ),
+    (
+        2,
+        "download_queue",
+        include_str!("../../../migrations/0002_download_queue.sql"),
+    ),
+];
 
 pub fn run(conn: &mut Connection) -> AppResult<()> {
     conn.execute_batch(

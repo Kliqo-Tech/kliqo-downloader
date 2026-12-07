@@ -51,6 +51,7 @@
     "noRecentHint": "Cole um link acima para começar. Seus downloads aparecerão aqui."
   },
   "newDownload": {
+    "queued": "Download adicionado à fila.",
     "title": "Novo download",
     "placeholder": "Cole o link do vídeo ou playlist",
     "format": "Formato",
@@ -69,7 +70,7 @@
     "previewUnavailable": "Não foi possível consultar os dados da mídia.",
     "chooseDestination": "Escolher pasta de download",
     "saved": "Salvo: {name}",
-    "errors": {"download_failed": "Não foi possível baixar o arquivo. Confira o link e tente novamente.", "download_limit": "O limite de downloads simultâneos foi atingido. Aguarde um download terminar.", "download_destination": "A pasta de destino está indisponível. Escolha outra pasta nas configurações.", "download_engines": "Verifique a instalação dos motores e tente novamente.", "download_playlist": "Use o link de um vídeo individual."}
+    "errors": {"download_duplicate": "Arquivo já baixado ou na fila para este formato e qualidade.", "download_failed": "Não foi possível baixar o arquivo. Confira o link e tente novamente.", "download_limit": "O limite de downloads simultâneos foi atingido. Aguarde um download terminar.", "download_destination": "A pasta de destino está indisponível. Escolha outra pasta nas configurações.", "download_engines": "Verifique a instalação dos motores e tente novamente.", "download_playlist": "Use o link de um vídeo individual."}
   },
   "quality": {
     "best": "Automática (melhor disponível)",
@@ -95,6 +96,8 @@
     "failed": "Falha"
   },
   "downloads": {
+    "cancelDownload": "Cancelar download",
+    "cancelError": "Não foi possível cancelar o download.",
     "title": "Downloads",
     "subtitle": "Acompanhe e abra seus downloads recentes.",
     "empty": "Nenhum download",
@@ -113,12 +116,22 @@
     "openError": "Não foi possível abrir o arquivo."
   },
   "playlists": {
+    "url": "Link da playlist",
+    "lookup": "Consultar playlist",
+    "lookupError": "Não foi possível consultar uma playlist com vídeos disponíveis.",
+    "limited": "A consulta mostra até 200 itens.",
+    "selectAll": "Selecionar todos",
+    "clearSelection": "Limpar seleção",
+    "enqueue": "Baixar seleção ({count})",
+    "added": "{count} vídeo(s) adicionado(s) à fila.",
     "title": "Playlists",
     "subtitle": "Baixe playlists inteiras ou escolha apenas os vídeos que quiser.",
     "empty": "Nenhuma playlist consultada",
     "emptyHint": "Cole o link de uma playlist na Visão geral para listar seus vídeos."
   },
   "history": {
+    "allStatuses": "Todos os status",
+    "filterStatus": "Filtrar por status",
     "title": "Histórico",
     "subtitle": "Downloads recentes registrados neste dispositivo.",
     "search": "Pesquisar pelo nome do arquivo",

@@ -2,7 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { toast } from "vue-sonner";
-import { refDebounced } from "@vueuse/core";
+import { refDebounced, useIntervalFn } from "@vueuse/core";
 import { AlertTriangle, Download, Link2, ListVideo, LoaderCircle, PlayCircle, Search } from "lucide-vue-next";
 import { useEngineInstall } from "@/composables/useEngineInstall";
 import { Button } from "@/components/ui/button";
@@ -41,6 +41,25 @@ watch(url, () => {
   preview.value = null;
   previewError.value = null;
 }, { flush: "sync" });
+
+let lastClipboardLink: string | null = null;
+let readingClipboard = false;
+useIntervalFn(async () => {
+  if (!inTauri || !settingsStore.loaded || settingsStore.settings.clipboardWatch !== "true"
+    || !document.hasFocus() || url.value || submitting.value || readingClipboard) return;
+  readingClipboard = true;
+  try {
+    const link = await api.readClipboardLink();
+    if (link && link !== lastClipboardLink && !url.value && settingsStore.settings.clipboardWatch === "true") {
+      url.value = link;
+      lastClipboardLink = link;
+    }
+  } catch {
+    // Clipboard access may be unavailable while another app holds the clipboard.
+  } finally {
+    readingClipboard = false;
+  }
+}, 1200);
 
 const format = ref<"mp4" | "mp3">(settingsStore.settings.defaultFormat === "mp3" ? "mp3" : "mp4");
 const quality = ref(format.value === "mp4" ? settingsStore.settings.defaultVideoQuality : settingsStore.settings.defaultAudioQuality);
@@ -133,9 +152,9 @@ async function submit() {
       if (typeof folder !== "string") return;
       destination = folder;
     }
-    const name = await api.startDownload({ ...request, destination });
+    await api.startDownload({ ...request, destination });
     if (url.value === input) url.value = "";
-    toast.success(t("newDownload.saved", { name }));
+    toast.success(t("newDownload.queued"));
   } catch (error) {
     const code = error instanceof IpcError ? error.code : "internal";
     const key = `newDownload.errors.${code}`;

@@ -41,9 +41,6 @@ pub fn yt_dlp_command(engines: &EngineLocator) -> AppResult<Command> {
     cmd.args([
         "--ignore-config",
         "--no-plugin-dirs",
-        "--no-playlist",
-        "--playlist-items",
-        "1",
         "--no-cache-dir",
         "--socket-timeout",
         "30",
@@ -57,6 +54,9 @@ pub fn metadata(engines: &EngineLocator, input: &str) -> AppResult<MediaMetadata
     let media = single_media(input)?;
     let output = yt_dlp_command(engines)?
         .args([
+            "--no-playlist",
+            "--playlist-items",
+            "1",
             "--dump-single-json",
             "--skip-download",
             "--flat-playlist",

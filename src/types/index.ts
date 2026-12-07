@@ -64,6 +64,17 @@ export interface DownloadSummary {
   completedAt: string | null;
 }
 
+export interface Playlist {
+  title: string;
+  items: { title: string; url: string }[];
+  limited: boolean;
+}
+
+export interface DownloadResult {
+  name: string | null;
+  error: AppErrorPayload["code"] | null;
+}
+
 export interface MediaMetadata {
   title: string;
   duration: number | null;
@@ -94,6 +105,6 @@ export interface AppSettings {
 }
 
 export interface AppErrorPayload {
-  code: "metadata_unavailable" | "download_failed" | "download_limit" | "download_destination" | "download_engines" | "download_playlist" | "database" | "io" | "network" | "validation" | "not_found" | "internal" | "unavailable";
+  code: "download_cancelled" | "download_duplicate" | "metadata_unavailable" | "download_failed" | "download_limit" | "download_destination" | "download_engines" | "download_playlist" | "database" | "io" | "network" | "validation" | "not_found" | "internal" | "unavailable";
   message: string;
 }

@@ -2,7 +2,7 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { toast } from "vue-sonner";
-import { Film, FolderOpen, Music, Play, Trash2 } from "lucide-vue-next";
+import { Film, FolderOpen, Music, Play, Trash2, X } from "lucide-vue-next";
 import { Badge, type BadgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api, IpcError } from "@/services/ipc";
@@ -55,6 +55,18 @@ async function openOutput(reveal: boolean) {
   }
 }
 
+async function cancelDownload() {
+  if (busy.value) return;
+  busy.value = true;
+  try {
+    await api.cancelDownload(props.item.id);
+  } catch {
+    toast.error(t("downloads.cancelError"));
+  } finally {
+    busy.value = false;
+  }
+}
+
 async function deleteOutput() {
   const { id, outputPath } = props.item;
   if (busy.value || !outputPath) return;
@@ -90,8 +102,15 @@ async function deleteOutput() {
       <Progress v-if="percent !== null" :model-value="percent" :aria-label="t('status.downloading')" class="mt-2" />
     </div>
     <span v-if="percent !== null" class="text-sm text-muted-foreground tabular-nums">{{ (percent / 100).toLocaleString(locale, { style: "percent" }) }}</span>
-    <div v-else class="flex shrink-0 flex-wrap items-center justify-end gap-1">
-      <Badge :variant="badge">{{ t(`status.${status}`) }}</Badge>
+    <div class="flex shrink-0 flex-wrap items-center justify-end gap-1">
+      <Badge v-if="percent === null" :variant="badge">{{ t(`status.${status}`) }}</Badge>
+      <Button
+        v-if="['queued', 'downloading'].includes(item.status)" type="button" variant="ghost" size="icon-sm"
+        :disabled="busy" :aria-label="t('downloads.cancelDownload')" :title="t('downloads.cancelDownload')"
+        @click="cancelDownload"
+      >
+        <X aria-hidden="true" />
+      </Button>
       <template v-if="item.status === 'completed' && item.outputPath">
         <Button
           type="button" variant="ghost" size="icon-sm" :disabled="busy"
